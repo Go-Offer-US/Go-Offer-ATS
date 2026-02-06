@@ -142,19 +142,6 @@ Return ONLY valid JSON, no additional text.`;
  */
 export function expandJobQueryFallback(jobDescription: string): ExpandedJobQuery {
   // Simple keyword extraction and synonym expansion
-  const titleSynonyms: Record<string, string[]> = {
-    'engineer': ['developer', 'programmer', 'coder'],
-    'manager': ['lead', 'director', 'head'],
-    'designer': ['design', 'creative'],
-    'analyst': ['analytics', 'data analyst'],
-  };
-
-  const industrySynonyms: Record<string, string[]> = {
-    'software': ['saas', 'tech', 'technology'],
-    'fintech': ['financial technology', 'payments', 'banking tech'],
-    'edtech': ['education technology', 'learning platform', 'e-learning'],
-  };
-
   // Extract basic information (simplified)
   const normalized = jobDescription.toLowerCase();
   let primaryTitle = 'Other';

@@ -12,7 +12,11 @@ interface CandidateWithDetails extends CandidateMatchResult {
   location?: string;
 }
 
-const MatchingDashboard: React.FC<MatchingDashboardProps> = ({ onNavigate }) => {
+interface MatchingDashboardProps {
+  onNavigate?: (page: 'Star Catalogue' | 'My Jobs' | 'Analytics' | 'Benchmark' | 'Search Results' | 'Match') => void;
+}
+
+const MatchingDashboard: React.FC<MatchingDashboardProps> = ({ onNavigate: _onNavigate }) => {
   const [vacancies, setVacancies] = useState<Vacancy[]>([]);
   const [selectedVacancyId, setSelectedVacancyId] = useState<string>('');
   const [matches, setMatches] = useState<CandidateWithDetails[]>([]);

@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { X, Upload, Loader2, Save, AlertCircle } from 'lucide-react';
 import { Candidate } from '../types';
 import { UNIFIED_TITLES_SORTED, addRelatedTitles } from '../utils/unifiedTitlesMapping';
-import { parseResumeWithAI, convertDocxToText, convertPdfToText, generateSummariesWithAllModels, reformatResumeWithTemplate } from '../services/resumeParserService';
+import { parseResumeWithAI, convertDocxToText, convertPdfToText, generateSummariesWithAllModels } from '../services/resumeParserService';
 import mammoth from 'mammoth';
 import { extractContacts, removeContactsFromHtml, removeNameAndLocationFromHtml, formatResumeHtml } from '../utils/resumeParser';
 
@@ -309,7 +309,7 @@ const AddCandidateModal: React.FC<AddCandidateModalProps> = ({ open, onClose, on
     }
 
     // Ensure LinkedIn is properly formatted
-    if (!linkedinUrl.startsWith('http')) {
+    if (linkedinUrl && !linkedinUrl.startsWith('http')) {
       linkedinUrl = `https://${linkedinUrl}`;
     }
 
@@ -332,7 +332,7 @@ const AddCandidateModal: React.FC<AddCandidateModalProps> = ({ open, onClose, on
       summariesByModel: candidateData.summariesByModel || {},
       socialLinks: {
         ...candidateData.socialLinks,
-        linkedin: linkedinUrl,
+        linkedin: linkedinUrl ?? undefined,
         calendly: calendlyUrl,
       },
       calendly: calendlyUrl,

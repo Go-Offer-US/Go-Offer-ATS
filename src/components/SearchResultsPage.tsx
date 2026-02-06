@@ -15,12 +15,12 @@ interface SearchResultsPageProps {
   onNavigate?: (page: 'Star Catalogue' | 'My Jobs' | 'Analytics') => void;
 }
 
-const SearchResultsPage: React.FC<SearchResultsPageProps> = ({ onNavigate }) => {
+const SearchResultsPage: React.FC<SearchResultsPageProps> = ({ onNavigate: _onNavigate }) => {
   const [searchQuery, setSearchQuery] = useState<string>('Senior Backend Engineer');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isAddJobModalOpen, setIsAddJobModalOpen] = useState(false);
   const [editingCandidate, setEditingCandidate] = useState<Candidate | null>(null);
-  const [jobDescriptions, setJobDescriptions] = useState<JobDescription[]>([]);
+  const [_jobDescriptions, setJobDescriptions] = useState<JobDescription[]>([]);
   
   const [candidates, setCandidates] = useState<Candidate[]>([]);
 

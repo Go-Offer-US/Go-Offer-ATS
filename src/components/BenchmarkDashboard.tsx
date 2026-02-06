@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
-import { 
-  runBenchmark, 
-  getBenchmarkResults, 
+import {
+  getBenchmarkResults,
   getAllBenchmarkJobs,
   getBenchmarkResultsByVersion,
-  type BenchmarkMetrics 
 } from '../services/benchmarkService';
 import { supabase } from '../lib/supabaseClient';
 import { Play, TrendingUp, BarChart3, Target, Clock } from 'lucide-react';

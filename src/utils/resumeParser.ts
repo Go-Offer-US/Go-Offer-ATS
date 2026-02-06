@@ -207,7 +207,7 @@ export function formatResumeHtml(htmlContent: string): string {
   // Pattern: Company name followed by dates or job titles
   formatted = formatted.replace(
     /(<p[^>]*>|<div[^>]*>)\s*([A-Z][A-Za-z0-9\s&.,\-'()]+(?:Inc|LLC|Corp|Ltd|Company|Co\.|Technologies|Systems|Solutions)?)\s*([–—\-]|to|–)\s*(\d{4}|\w+\s+\d{4})/gi,
-    (match, tag, company, separator, date) => {
+    (_match, tag, company, _separator, date) => {
       return `${tag}<strong>${company.trim()}</strong><br/>${date}`;
     }
   );

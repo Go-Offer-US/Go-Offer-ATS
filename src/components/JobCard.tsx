@@ -14,19 +14,6 @@ interface JobCardProps {
 const JobCard: React.FC<JobCardProps> = ({ job, onViewMatches, onEdit, onDelete, onView }) => {
   const [isDescriptionModalOpen, setIsDescriptionModalOpen] = useState(false);
   
-  const getStatusColor = (status: Job['status']) => {
-    switch (status) {
-      case 'active':
-        return '#10b981'; // green
-      case 'paused':
-        return '#f59e0b'; // yellow
-      case 'closed':
-        return '#ef4444'; // red
-      default:
-        return '#7C3AED';
-    }
-  };
-
   const locations = job.locations && job.locations.length > 0 
     ? job.locations 
     : (job.location ? [job.location] : []);

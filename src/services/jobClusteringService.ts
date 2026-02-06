@@ -166,7 +166,7 @@ function computeDistanceMatrix(vectors: number[][]): number[][] {
 function hdbscanClustering(
   vectors: number[][],
   minClusterSize: number = 5,
-  minSamples: number = 2
+  _minSamples: number = 2
 ): number[] {
   const n = vectors.length;
   

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { X, Upload, Loader2, Save, AlertCircle, FileText, Plus } from 'lucide-react';
 import { JobDescription } from '../types';
-import { parseBasicJobInfo, parseIndustryAndSkills, validateAndStandardizeJobData } from '../services/jobDescriptionParserService';
+import { parseBasicJobInfo, validateAndStandardizeJobData } from '../services/jobDescriptionParserService';
 import mammoth from 'mammoth';
 
 interface AddJobDescriptionModalProps {
@@ -19,7 +19,7 @@ const AddJobDescriptionModal: React.FC<AddJobDescriptionModalProps> = ({
 }) => {
   const [step, setStep] = useState<'upload' | 'editing'>('upload');
   const [isLoading, setIsLoading] = useState(false);
-  const [jobDescriptionFile, setJobDescriptionFile] = useState<File | null>(null);
+  const [_jobDescriptionFile, setJobDescriptionFile] = useState<File | null>(null);
   const [jobDescriptionText, setJobDescriptionText] = useState<string>('');
   const [jobDescriptionData, setJobDescriptionData] = useState<Partial<JobDescription> | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -200,70 +200,6 @@ const AddJobDescriptionModal: React.FC<AddJobDescriptionModalProps> = ({
     }
   };
 
-  const handleBasicInfoContinue = async () => {
-    setIsLoading(true);
-
-    try {
-      const descriptionText = jobDescriptionData?.jobDescription || jobDescriptionText;
-      
-      if (!descriptionText.trim()) {
-        alert('Job description text is required');
-        setIsLoading(false);
-        return;
-      }
-
-      // Parse industry and hard skills using basic info + description
-      const { data: parsedData, rawJson } = await parseIndustryAndSkills(
-        jobDescriptionData?.jobTitle || '',
-        jobDescriptionData?.companyName || '',
-        jobDescriptionData?.location || '',
-        descriptionText
-      );
-
-      // Process hard skills - split comma-separated string into array
-      let hardSkills: string[] = [];
-      if (parsedData.hard_skills_mentioned_in_job_description) {
-        const skillsStr = String(parsedData.hard_skills_mentioned_in_job_description);
-        hardSkills = skillsStr.split(',').map(s => s.trim()).filter(Boolean);
-      }
-      
-      console.log('=== Hard Skills Processing ===');
-      console.log('Raw hard skills string:', parsedData.hard_skills_mentioned_in_job_description);
-      console.log('Processed hard skills array:', hardSkills);
-
-      // Process industries - split comma-separated string into array
-      let industries: string[] = [];
-      if (parsedData.company_industry) {
-        const industryStr = String(parsedData.company_industry);
-        industries = industryStr.split(',').map(i => i.trim()).filter(Boolean);
-      }
-
-      console.log('=== Updating Job Description Data ===');
-      console.log('Industries:', industries);
-      console.log('Hard Skills:', hardSkills);
-
-      // Update job description with industry and skills
-      setJobDescriptionData(prev => {
-        const updated = {
-          ...prev,
-          industry: industries,
-          hardSkills: hardSkills,
-          rawJson: rawJson,
-        };
-        console.log('Updated job description data:', updated);
-        return updated;
-      });
-
-      setStep('editing');
-    } catch (error) {
-      console.error('Full error details:', error);
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      alert(`Error parsing industry and skills: ${errorMessage}\n\nPlease check the browser console for details.`);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const updateJobDescriptionField = (field: keyof JobDescription, value: any) => {
     setJobDescriptionData(prev => ({
       ...prev,
@@ -307,6 +243,7 @@ const AddJobDescriptionModal: React.FC<AddJobDescriptionModalProps> = ({
                 (jobDescriptionData.industry ? [jobDescriptionData.industry] : []),
       hardSkills: jobDescriptionData.hardSkills || [],
       createdAt: jobDescriptionData.createdAt || new Date().toISOString().split('T')[0],
+      postedDate: jobDescriptionData.postedDate || new Date().toISOString().split('T')[0],
       status: jobDescriptionData.status || 'active',
       rawJson: jobDescriptionData.rawJson || editingJobDescription?.rawJson,
     };

@@ -30,7 +30,7 @@ interface SearchPageProps {
   onNavigate?: (page: 'Star Catalogue' | 'My Jobs' | 'Analytics') => void;
 }
 
-const SearchPage: React.FC<SearchPageProps> = ({ onNavigate }) => {
+const SearchPage: React.FC<SearchPageProps> = ({ onNavigate: _onNavigate }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeFilter, setActiveFilter] = useState<string | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -194,26 +194,22 @@ const SearchPage: React.FC<SearchPageProps> = ({ onNavigate }) => {
     }, 100);
   };
 
-  const handleResumeUpload = (candidateId: number, resumeFile: File, htmlContent: string, contacts: { email?: string; phone?: string; linkedin?: string }) => {
+  const handleResumeUpload = (candidateId: number, resume: { file: File; htmlContent: string; contacts?: { email: string | null; phone: string | null; linkedin: string | null } }) => {
     setCandidates(prev =>
       prev.map(c =>
         c.id === candidateId
           ? {
               ...c,
-              resume: {
-                file: resumeFile,
-                htmlContent: htmlContent,
-                contacts: contacts,
-              },
+              resume,
             }
           : c
       )
     );
   };
 
-  const handleCandidateUpdate = (updatedCandidate: Candidate) => {
+  const handleCandidateUpdate = (candidateId: number, updates: Partial<Candidate>) => {
     setCandidates(prev =>
-      prev.map(c => (c.id === updatedCandidate.id ? updatedCandidate : c))
+      prev.map(c => (c.id === candidateId ? { ...c, ...updates } : c))
     );
   };
 

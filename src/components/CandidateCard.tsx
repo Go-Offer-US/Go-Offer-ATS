@@ -3,7 +3,8 @@ import {
   MapPin,
   Clock,
   Calendar,
-  Check,
+
+
   Plus,
   Phone,
   Linkedin,
@@ -357,7 +358,7 @@ const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, onResumeUpload
                       } else if (candidate.salaryMin) {
                         return `${formatSalary(candidate.salaryMin)}+ ${unitLabel}`;
                       } else {
-                        return `Up to ${formatSalary(candidate.salaryMax)} ${unitLabel}`;
+                        return `Up to ${formatSalary(candidate.salaryMax!)} ${unitLabel}`;
                       }
                     })()}
                   </span>
@@ -490,7 +491,7 @@ const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, onResumeUpload
                     } else if (candidate.salaryMin) {
                       return `${formatSalary(candidate.salaryMin)}+ ${unitLabel}`;
                     } else {
-                      return `Up to ${formatSalary(candidate.salaryMax)} ${unitLabel}`;
+                      return `Up to ${formatSalary(candidate.salaryMax!)} ${unitLabel}`;
                     }
                   })()}
                 </span>

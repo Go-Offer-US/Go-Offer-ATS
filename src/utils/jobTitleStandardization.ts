@@ -20,7 +20,6 @@ const STANDARD_TITLE_MAPPINGS: { [key: string]: string } = {
   // Product roles
   'product manager': 'product manager',
   'senior product manager': 'senior product manager',
-  'product marketing manager': 'product marketing manager',
   'product marketer': 'product marketer',
   'head of product': 'head of product',
   'chief product officer': 'chief product officer',

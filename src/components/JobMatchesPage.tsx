@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, MapPin, Check, Filter, Users, Briefcase } from 'lucide-react';
+import { X, MapPin, Filter, Users, Briefcase } from 'lucide-react';
 import { Candidate, Job } from '../types';
 import { supabase } from '../lib/supabaseClient';
 import CandidateCard from './CandidateCard';
@@ -29,7 +29,7 @@ const JobMatchesPage: React.FC<JobMatchesPageProps> = ({ job, onBack }) => {
   const [selectedIndustries, setSelectedIndustries] = useState<Set<string>>(new Set());
   const [showRemoteOnly, setShowRemoteOnly] = useState(false);
   const [showRelocationReady, setShowRelocationReady] = useState(false);
-  const [isFiltersOpen, setIsFiltersOpen] = useState(true);
+  const [isFiltersOpen, _setIsFiltersOpen] = useState(true);
 
   // Load candidates and filter by unified titles when component mounts
   useEffect(() => {

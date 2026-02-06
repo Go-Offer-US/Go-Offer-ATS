@@ -22,7 +22,7 @@ interface MyJobsPageProps {
   onNavigate?: (page: 'Star Catalogue' | 'My Jobs' | 'Analytics') => void;
 }
 
-const MyJobsPage: React.FC<MyJobsPageProps> = ({ onNavigate }) => {
+const MyJobsPage: React.FC<MyJobsPageProps> = ({ onNavigate: _onNavigate }) => {
   const [jobs, setJobs] = useState<Job[]>([]);
   const { user } = useAuth();
 

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Upload, Loader2, Save, AlertCircle, FileText, Plus, Globe } from 'lucide-react';
+import { X, Upload, Loader2, Save, Plus } from 'lucide-react';
 import Dialog from './Dialog';
 import { JobFormData } from '../types';
 import { parseBasicJobInfo, validateAndStandardizeJobData } from '../services/jobDescriptionParserService';
@@ -17,7 +17,7 @@ interface AddJobModalProps {
 const AddJobModal: React.FC<AddJobModalProps> = ({ open, onClose, onSave, editingJob }) => {
   const [step, setStep] = useState<'upload' | 'editing'>('upload');
   const [isLoading, setIsLoading] = useState(false);
-  const [jobDescriptionFile, setJobDescriptionFile] = useState<File | null>(null);
+  const [_jobDescriptionFile, setJobDescriptionFile] = useState<File | null>(null);
   const [jobDescriptionText, setJobDescriptionText] = useState<string>('');
   const [formData, setFormData] = useState<JobFormData>({
     title: '',
@@ -35,9 +35,9 @@ const AddJobModal: React.FC<AddJobModalProps> = ({ open, onClose, onSave, editin
   const [locationInput, setLocationInput] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const [validationError, setValidationError] = useState<{ title: string; message: string; missingFields: string[] } | null>(null);
+  const [_validationError, setValidationError] = useState<{ title: string; message: string; missingFields: string[] } | null>(null);
   const [newIndustryInput, setNewIndustryInput] = useState<string>('');
-  const [rawJson, setRawJson] = useState<string>('');
+  const [_rawJson, setRawJson] = useState<string>('');
 
   useEffect(() => {
     if (!open) {

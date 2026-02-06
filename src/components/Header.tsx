@@ -1,19 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronDown, LogOut, User, Users } from 'lucide-react';
+import { ChevronDown, LogOut, Users } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import logoImg from '../../images/logo/logo.png';
 
 interface HeaderProps {
-  activePage?: 'Star Catalogue' | 'My Jobs' | 'Analytics' | 'Benchmark';
+  activePage?: 'Star Catalogue' | 'My Jobs' | 'Analytics' | 'Benchmark' | 'Job Descriptions' | 'Match';
 }
 
 const Header: React.FC<HeaderProps> = ({ activePage = 'Star Catalogue' }) => {
-  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+  const [_isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const signOutButtonRef = useRef<HTMLButtonElement>(null);
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
 
   const navItems = [
     { label: 'Star Catalogue', active: activePage === 'Star Catalogue' },

@@ -104,6 +104,6 @@ export async function fetchCandidateDetails(candidateId: string): Promise<Candid
     return null;
   }
 
-  return data as CandidateMatchDetails;
+  return data as unknown as CandidateMatchDetails;
 }
 

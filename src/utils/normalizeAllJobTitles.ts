@@ -10,7 +10,7 @@ export async function normalizeAllJobTitles(): Promise<void> {
     console.log('Starting batch job title normalization for all candidates...');
 
     // First, check if the columns exist by trying to select them
-    const { data: testData, error: testError } = await supabase
+    const { error: testError } = await supabase
       .from('candidates')
       .select('id, normalized_job_title')
       .limit(1);

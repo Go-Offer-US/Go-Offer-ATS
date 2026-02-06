@@ -57,13 +57,13 @@ export async function updateAllCandidatesUnifiedTitles() {
         // Parse resume with AI to get unified titles
         const parsedData = await parseResumeWithAI(resumeText);
         
-        if (!parsedData || !parsedData.unified_titles) {
+        if (!parsedData || !parsedData.data.unified_titles) {
           console.log(`Skipping candidate ${candidate.id} - no unified titles found`);
           continue;
         }
 
-        let unifiedTitles = Array.isArray(parsedData.unified_titles)
-          ? parsedData.unified_titles.filter(t => t && t.trim() !== '')
+        let unifiedTitles = Array.isArray(parsedData.data.unified_titles)
+          ? parsedData.data.unified_titles.filter((t: string) => t && t.trim() !== '')
           : [];
 
         // Add related titles (e.g., CMO → Marketing Manager)

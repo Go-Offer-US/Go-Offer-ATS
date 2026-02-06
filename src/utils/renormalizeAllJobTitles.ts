@@ -104,12 +104,12 @@ export async function renormalizeAllJobTitles(): Promise<void> {
             } else {
               // Verify the update was successful
               if (updateResult && updateResult.length > 0) {
-                const updated = updateResult[0];
-                if (updated.normalized_job_title === normalizedTitle) {
+                const updatedRecord = updateResult[0];
+                if (updatedRecord.normalized_job_title === normalizedTitle) {
                   processed++;
                   updated++;
                   console.log(`  ✓ Successfully updated candidate ${candidate.id} (${processed}/${candidatesToProcess.length})`);
-                  console.log(`    Verified: normalized_job_title = "${updated.normalized_job_title}"`);
+                  console.log(`    Verified: normalized_job_title = "${updatedRecord.normalized_job_title}"`);
                 } else {
                   console.warn(`  ⚠ Update returned but value mismatch for candidate ${candidate.id}`);
                   errors++;
